@@ -1,0 +1,46 @@
+If you just normalize and stop, you erase the network’s ability to learn different distributions.
+Everything is forced into mean=0, variance=1, which might limit expressiveness
+
+
+Solution: Scale and Shift (Learnable Parameters)
+
+LayerNorm introduces two trainable parameters per hidden unit:
+
+Scale (𝛾) – a multiplicative factor
+Shift (β) – an additive factor
+So the final output is:>> yi=γx^i+β
+
+γ lets the model stretch or shrink the normalized values.
+β lets the model move them up or down.
+This means normalization gives stability, but the network can still learn the best range of values for each layer.
+
+
+Imagine:
+You have 3 numbers coming out of a layer:
+x=[2,4,6]x = [2, 4, 6]x=[2,4,6]
+________________________________________
+Step 1: Normalize (mean=0, variance=1)
+•	Mean = (2+4+6)/3 = 4
+•	Variance = average of squared differences = ((2−4)squared+(4−4)squared+(6−4)squared)/3
+•	(4+0+4)/3=8/3≈2.67( (2-4)^2 + (4-4)^2 + (6-4)^2 ) / 3 =
+    (4+0+4)/3 = 8/3 ≈ 2.67((2−4)2+(4−4)2+(6−4)2)/3=(4+0+4)/3=8/3≈ 2.67
+•	Std = √2.67 ≈ 1.63
+Now normalize:
+x^= (x−4)/1.63= [−1.22,0,1.22]
+ now: mean ≈ 0, variance ≈ 1
+________________________________________
+Step 2: Apply Scale (γ) and Shift (β)
+Suppose the network learns:
+•	γ (scale) = 2
+•	β (shift) = 3
+Now apply:
+y=γx^+β
+y=2×[−1.22,0,1.22]+3
+y=[0.56,3,5.44]
+________________________________________
+Why this matters
+Without γ and β, the network would always be stuck with values like [−1.22,0,1.22][-1.22, 0, 1.22][−1.22,0,1.22].
+With γ and β, it can rescale and shift them to whatever range helps the next layer learn best.
+So:
+•	Normalize → stability (removes crazy scale differences).
+•	Scale & shift → flexibility (network decides how it really wants the numbers).

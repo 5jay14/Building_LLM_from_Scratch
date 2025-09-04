@@ -1,0 +1,30 @@
+# --- weights & checkpoints (do NOT push) ---
+T_Loading_Saving_LLM_Model_weights/
+U_Loading_Pretrained_weights/gpt2/
+*.pt
+*.bin
+*.ckpt
+*.safetensors
+*.h5
+*.data-00000-of-00001
+*.index
+*.meta
+
+# --- datasets / outputs ---
+data/
+datasets/
+checkpoints/
+outputs/
+logs/
+
+# --- secrets ---
+.env
+
+# --- editors/OS ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

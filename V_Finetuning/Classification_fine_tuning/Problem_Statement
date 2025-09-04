@@ -1,0 +1,9 @@
+Email dataset has two class label. Spam and No Spam.
+Fine tune the LLM to classify the Spam or No Spam.
+
+
+Data set Problem:
+Each email is of different length. We want each email to be of same length.
+Find the len of the longest email and pad other emails with 'endoftext' token so that the length of every email is same
+
+
