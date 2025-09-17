@@ -24,9 +24,9 @@ GPT_CONFIG_124M = {
 torch.manual_seed(123)
 model = GPT2Model(GPT_CONFIG_124M).to(device)
 
-# ----------------------------
+
 # Load text data
-# ----------------------------
+
 with open(r"C:\Users\vijay\Downloads\the-verdict.txt", encoding="utf-8") as text:
     data = text.read()
 #print("Characters in dataset:", len(data))
@@ -60,7 +60,7 @@ val_loader = createDataLoaderV1(
     num_workers=0,
 )
 
-print("Train batches:", len(train_loader), "Val batches:", len(val_loader))
+# print("Train batches:", len(train_loader), "Val batches:", len(val_loader))
 
 # ----------------------------
 # Loss helpers
